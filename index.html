@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnePageDoctor demo site | Spine and joint doctor</title>
+<meta name="description" content="A demo one-page doctor website by OnePageDoctor, with WhatsApp appointment requests.">
+<!-- Keeps the fictional demo out of Google. Delete this line for a real doctor's site. -->
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --drape:#0f5b50; --drape-deep:#0a443c; --mist:#dcebe6;
+  --bone:#f2e6cc; --ink:#0b2b29; --iodine:#a8431a; --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--white);color:var(--ink);font:400 1.125rem/1.6 "Anek Latin",system-ui,sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2{font-stretch:88%;font-weight:680;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.9rem,6.6vw,5.6rem)}
+h2{font-size:clamp(2.1rem,4.2vw,3.5rem)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--iodine);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;z-index:20;background:#fff;padding:.5rem 1rem}
+
+.btn{display:inline-block;border:0;border-radius:.5rem;padding:.8rem 1.4rem;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.btn-bone{background:var(--bone);color:var(--ink)}
+.btn-bone:hover{background:#fff}
+.btn-line{color:var(--bone);box-shadow:inset 0 0 0 2px rgba(242,230,204,.55)}
+.btn-line:hover{box-shadow:inset 0 0 0 2px var(--bone)}
+
+.demo-bar{background:var(--bone);font-size:1rem}
+.demo-bar .wrap{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;justify-content:space-between;padding-block:.5rem}
+.demo-bar a{font-weight:650}
+
+.site-head{position:sticky;top:0;z-index:10;background:var(--drape);color:var(--bone)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:.8rem}
+.brand{font-weight:700;font-size:1.25rem;text-decoration:none}
+.site-head nav{display:flex;gap:1.6rem}
+.site-head nav a{text-decoration:none}
+.site-head nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+
+.hero{background:var(--drape);color:var(--bone);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;min-height:min(800px,calc(100svh - 6.5rem))}
+.hero-copy{align-self:center;padding-block:3rem}
+.hero-copy p{max-width:34rem;margin:1.6rem 0 2rem;font-size:1.25rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.stage{display:flex;flex-direction:column;min-height:600px;padding-bottom:1.8rem}
+.canvas-box{position:relative;flex:1;min-height:0}
+.canvas-box canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom;cursor:grab}
+.canvas-box canvas:active{cursor:grabbing}
+.posture{max-width:26rem;width:100%;margin-inline:auto}
+.posture-row{display:flex;align-items:center;gap:.9rem;font-weight:600}
+.posture input{flex:1;min-width:0;height:2rem;accent-color:var(--bone)}
+.posture input:focus-visible{outline-color:var(--bone)}
+.posture output{display:block;min-height:3.2em;text-align:center;font-size:1.05rem}
+.no-3d .stage{display:none}
+.no-3d .hero .wrap{grid-template-columns:1fr;min-height:0}
+
+.about{padding-block:clamp(4rem,9vw,7.5rem)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
+.portrait{aspect-ratio:5/6;background:var(--mist);border-radius:14rem 14rem .5rem .5rem;overflow:hidden}
+.portrait svg,.portrait img{display:block;width:100%;height:100%;object-fit:cover}
+.about p{max-width:38rem;margin-top:1.3rem}
+.facts{margin-top:2rem;max-width:38rem}
+.facts div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.6rem 0}
+.facts dt{font-weight:650}
+
+.care{background:var(--mist);padding-block:clamp(4rem,9vw,7rem)}
+.care .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,5.5rem)}
+.care-intro p{margin-top:1.2rem;max-width:26rem}
+details{border-bottom:2px solid rgba(15,91,80,.25)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;font-size:1.45rem;font-weight:650;line-height:1.2;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.8rem;font-weight:400;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{max-width:38rem;padding-bottom:1.4rem}
+.urgent{margin-top:2rem;padding:1.1rem 1.3rem;background:#fff;border-left:.4rem solid var(--iodine)}
+
+.visit{padding-block:clamp(4rem,9vw,7rem)}
+.visit-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,5.5rem);margin-top:2.2rem}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.5rem .7rem;font-weight:400}
+tr.today{background:var(--bone)}
+tr.today th,tr.today td{font-weight:700}
+.place h3{font-size:1.45rem;line-height:1.2}
+.place p{margin:.5rem 0 1.2rem}
+.place a{font-weight:650}
+
+.book{background:var(--drape-deep);color:var(--bone);padding-block:clamp(4rem,9vw,7rem)}
+.book .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,5.5rem)}
+.book-intro{margin:1rem 0 2rem;max-width:32rem}
+.field{margin-bottom:1.2rem}
+.field label,legend{display:block;font-weight:650;margin-bottom:.35rem;padding:0}
+.field input,.field select{width:100%;min-height:3.1rem;padding:.55rem .8rem;border:0;border-radius:.4rem;background:#fff;color:var(--ink);font:inherit}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+fieldset{border:0;margin:0 0 1.6rem;padding:0}
+.radios{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
+.radios label{display:flex;align-items:center;gap:.5rem;min-height:2.6rem}
+.radios input{width:1.25rem;height:1.25rem;accent-color:var(--bone)}
+.book :focus-visible{outline-color:#fff}
+.form-note{margin-top:1rem;font-size:1rem}
+.preview{align-self:center}
+.preview h3{font-size:1.2rem;margin-bottom:.8rem}
+.bubble{background:#fff;color:var(--ink);padding:1.2rem 1.4rem;border-radius:1.1rem 1.1rem .2rem 1.1rem;white-space:pre-line;overflow-wrap:anywhere;min-height:11rem}
+
+footer{padding:2.2rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+.mobile-cta{display:none}
+
+@media (max-width:860px){
+  .site-head nav{display:none}
+  .hero .wrap,.about .wrap,.care .wrap,.visit-grid,.book .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-copy{padding-block:3rem 0}
+  .stage{min-height:540px}
+  .portrait{max-width:21rem}
+  .facts div{grid-template-columns:1fr;gap:0}
+  footer{padding-bottom:6.5rem}
+  .mobile-cta{display:block;position:fixed;z-index:9;left:1rem;right:1rem;bottom:1rem;text-align:center;box-shadow:0 0 0 3px var(--drape)}
+  .mobile-cta.away{display:none}
+}
+@media (max-width:420px){.pair{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="demo-bar"><div class="wrap">
+  <span><strong>OnePageDoctor demo site.</strong> <span id="demoNote">This doctor and clinic are fictional.</span></span>
+  <a id="sellerTop" href="#" target="_blank" rel="noopener">Get a page like this</a>
+</div></div>
+
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="#main" data-name></a>
+  <nav aria-label="Main">
+    <a href="#about">About</a><a href="#care">Conditions</a><a href="#visit">Timings</a>
+  </nav>
+  <a class="btn btn-bone" href="#book">Book a visit</a>
+</div></header>
+
+<main id="main">
+  <section class="hero"><div class="wrap">
+    <div class="hero-copy">
+      <h1>Back pain, explained before it is treated.</h1>
+      <p><span data-name></span> sees people with back, neck and joint pain in <span data-city></span>. You will understand what is wrong, then choose the next step together.</p>
+      <div class="actions">
+        <a class="btn btn-bone" href="#book">Book a visit</a>
+        <a class="btn btn-line" href="#visit">See timings</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="canvas-box"><canvas id="spine" role="img" aria-label="3D model of a human spine that bends and straightens with the posture slider"></canvas></div>
+      <div class="posture">
+        <div class="posture-row">
+          <span>Slouched</span>
+          <input id="posture" type="range" min="0" max="100" value="100" aria-label="Posture, from slouched to upright">
+          <span>Upright</span>
+        </div>
+        <output id="postureText" for="posture"></output>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="about" id="about"><div class="wrap">
+    <div class="portrait" id="portrait">
+      <svg viewBox="0 0 400 480" role="img" aria-label="Illustration of a doctor">
+        <path d="M40 480c0-96 52-142 118-158h84c66 16 118 62 118 158z" fill="#fff"/>
+        <path d="M158 318l42 72 42-72-12-18h-60z" fill="#0f5b50"/>
+        <path d="M168 262h64v48c0 24-64 24-64 0z" fill="#a86d4b"/>
+        <path d="M128 178c0-62 32-92 72-92s72 30 72 92c0 66-34 108-72 108s-72-42-72-108z" fill="#bd8059"/>
+        <path d="M122 190c-12-84 26-126 82-126 54 0 88 42 74 126-8-34-20-50-38-58-32 12-72 12-94 2-14 10-20 28-24 56z" fill="#1d2524"/>
+        <path d="M154 172q16-10 32 0M214 172q16-10 32 0" fill="none" stroke="#1d2524" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="170" cy="190" r="5" fill="#1d2524"/><circle cx="230" cy="190" r="5" fill="#1d2524"/>
+        <path d="M200 194l-6 26h12" fill="none" stroke="#8f583a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M176 240q24 20 48 0" fill="none" stroke="#7b3c28" stroke-width="5" stroke-linecap="round"/>
+        <path d="M158 318l-26 34 46 54M242 318l26 34-46 54" fill="none" stroke="#b9cdc7" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M146 326c-12 60 0 92 32 96M254 326c10 40 8 66 0 86" fill="none" stroke="#0b2b29" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="254" cy="424" r="14" fill="#f2e6cc" stroke="#0b2b29" stroke-width="7"/>
+      </svg>
+    </div>
+    <div>
+      <h2>Meet <span data-name></span></h2>
+      <p>Most people arrive worried about surgery. The first visit is for listening, examining how you move, and going through any scans you already have, in plain language.</p>
+      <p>If exercises or medicine are a sensible first step, you will start there. If you need something more, you will hear why.</p>
+      <dl class="facts">
+        <div><dt>Qualifications</dt><dd id="quals"></dd></div>
+        <div><dt>Registration</dt><dd id="reg"></dd></div>
+        <div><dt>Languages</dt><dd id="langs"></dd></div>
+      </dl>
+    </div>
+  </div></section>
+
+  <section class="care" id="care"><div class="wrap">
+    <div class="care-intro">
+      <h2>What brings you in?</h2>
+      <p>Open the one closest to your problem to see what the first visit covers.</p>
+    </div>
+    <div>
+      <details open><summary>Lower back pain</summary><p>We check how you bend, walk and sit, and whether a nerve is involved. Many people do not need a scan straight away.</p></details>
+      <details><summary>Neck pain and stiffness</summary><p>We look at your movement, your desk and phone habits, and any tingling in the arms. You leave with a short exercise plan if it suits you.</p></details>
+      <details><summary>Knee and hip pain</summary><p>We test strength and movement, then discuss activity changes, physiotherapy, medicine and other options.</p></details>
+      <details><summary>Sports injuries</summary><p>We find out what was injured and how badly, then plan a step-by-step return to your sport.</p></details>
+      <details><summary>A second opinion on surgery</summary><p>Bring your reports and scans. We go through the reasons for surgery, the risks and the alternatives.</p></details>
+      <p class="urgent"><strong>Go to a hospital now</strong> if back pain comes with new leg weakness, numbness around the groin, or trouble controlling your bladder or bowels.</p>
+    </div>
+  </div></section>
+
+  <section class="visit" id="visit"><div class="wrap">
+    <h2>Timings and location</h2>
+    <div class="visit-grid">
+      <table><caption class="skip">Clinic timings</caption><tbody id="hours"></tbody></table>
+      <div class="place">
+        <h3 id="clinic"></h3>
+        <p id="address"></p>
+        <p>First visit: <strong id="fee"></strong></p>
+        <p><a id="map" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        <p id="phoneRow" hidden><a id="phone"></a></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="book" id="book"><div class="wrap">
+    <form id="form">
+      <h2>Book a visit</h2>
+      <p class="book-intro">Choose a time that suits you. WhatsApp will open with your request ready to send.</p>
+      <div class="field"><label for="pname">Your name</label><input id="pname" autocomplete="name" maxlength="60" required></div>
+      <div class="pair">
+        <div class="field"><label for="pdate">Preferred date</label><input id="pdate" type="date" required></div>
+        <div class="field"><label for="ptime">Preferred time</label>
+          <select id="ptime" required>
+            <option value="">Choose a time</option>
+            <option>10 am to 11 am</option><option>11 am to 1 pm</option>
+            <option>5 pm to 6 pm</option><option>6 pm to 8 pm</option>
+          </select></div>
+      </div>
+      <fieldset><legend>Have you visited before?</legend><div class="radios">
+        <label><input type="radio" name="visit" value="First visit" checked> No, first visit</label>
+        <label><input type="radio" name="visit" value="Returning patient"> Yes, I have</label>
+      </div></fieldset>
+      <button class="btn btn-bone" type="submit">Send on WhatsApp</button>
+      <p class="form-note" id="status" role="status">Please leave out medical details. Your time is booked once the clinic replies.</p>
+    </form>
+    <div class="preview"><h3>Your message</h3><div class="bubble" id="bubble"></div></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>OnePageDoctor demo site. For demonstration only, not medical advice.</span>
+  <a id="sellerBottom" href="#" target="_blank" rel="noopener">Get a page like this for your clinic</a>
+</div></footer>
+<a class="btn btn-bone mobile-cta" id="mobileCta" href="#book">Book a visit</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- EDIT THIS PART ---------- */
+const CONFIG = {
+  sellerWhatsApp: "",   // YOUR number with country code, digits only. Example: "919800000000"
+  clinicWhatsApp: "",   // Clinic's number. If empty, WhatsApp asks whom to send to.
+  phone: "",            // Example: "+91 98000 00000". Hidden if empty.
+  name: "Dr. Aarav Mehta",
+  city: "Ahmedabad",
+  photo: "",            // Link to a photo you have permission to use
+  qualifications: "MBBS, MS Orthopaedics (sample)",
+  registration: "The doctor's registration number goes here",
+  languages: "Gujarati, Hindi and English",
+  clinic: "Sample Spine and Joint Clinic",
+  address: "Clinic address goes here",
+  fee: "₹800 (sample)",
+  closedDay: 0,         // 0 = Sunday, 1 = Monday ... 6 = Saturday
+  hours: "10 am to 1 pm, 5 pm to 8 pm"
+};
+/* ------------------------------------ */
+
+const $ = id => document.getElementById(id);
+const digits = s => String(s).replace(/\D/g, "");
+const waLink = (num, text) => "https://wa.me/" + digits(num) + "?text=" + encodeURIComponent(text);
+
+/* Personalised demo link: yoursite.com/?name=Dr. Priya Shah&city=Surat */
+const params = new URLSearchParams(location.search);
+const guest = (params.get("name") || "").trim().slice(0, 60);
+const guestCity = (params.get("city") || "").trim().slice(0, 40);
+if (guestCity) CONFIG.city = guestCity;
+if (guest) {
+  CONFIG.name = guest;
+  CONFIG.qualifications = "Your qualifications go here";
+  CONFIG.registration = "Your registration number goes here";
+  CONFIG.languages = "The languages you speak go here";
+  CONFIG.clinic = "Your clinic name";
+  $("demoNote").textContent = "A sample prepared for " + guest + ". All details are placeholders.";
+}
+
+document.querySelectorAll("[data-name]").forEach(e => e.textContent = CONFIG.name);
+document.querySelectorAll("[data-city]").forEach(e => e.textContent = CONFIG.city);
+$("quals").textContent = CONFIG.qualifications;
+$("reg").textContent = CONFIG.registration;
+$("langs").textContent = CONFIG.languages;
+$("clinic").textContent = CONFIG.clinic;
+$("address").textContent = CONFIG.address + ", " + CONFIG.city;
+$("fee").textContent = CONFIG.fee;
+$("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.city);
+if (CONFIG.phone) {
+  $("phone").textContent = "Call " + CONFIG.phone;
+  $("phone").href = "tel:+" + digits(CONFIG.phone);
+  $("phoneRow").hidden = false;
+}
+if (CONFIG.photo) {
+  const img = new Image();
+  img.alt = CONFIG.name;
+  img.onload = () => $("portrait").replaceChildren(img);
+  img.src = CONFIG.photo;
+}
+["sellerTop", "sellerBottom"].forEach(id =>
+  $(id).href = waLink(CONFIG.sellerWhatsApp, "DEMO: I'd like a one-page website for my clinic."));
+
+/* Timings */
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+[1, 2, 3, 4, 5, 6, 0].forEach(d => {
+  const row = $("hours").insertRow();
+  const th = document.createElement("th");
+  const isToday = d === new Date().getDay();
+  th.scope = "row";
+  th.textContent = DAYS[d] + (isToday ? " (today)" : "");
+  row.append(th);
+  row.insertCell().textContent = d === CONFIG.closedDay ? "Closed" : CONFIG.hours;
+  if (isToday) row.className = "today";
+});
+
+/* WhatsApp form */
+const form = $("form"), pdate = $("pdate");
+const now = new Date();
+pdate.min = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+const asDate = () => new Date(pdate.value + "T00:00");
+
+function message() {
+  const when = pdate.value
+    ? asDate().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) : "...";
+  return "Hello, I'd like to visit " + CONFIG.name + ".\n\n" +
+    "Name: " + ($("pname").value.trim() || "...") + "\n" +
+    "Date: " + when + "\n" +
+    "Time: " + ($("ptime").value || "...") + "\n" +
+    "Visit: " + form.elements.visit.value;
+}
+function refresh() {
+  const closed = pdate.value && asDate().getDay() === CONFIG.closedDay;
+  pdate.setCustomValidity(closed ? "The clinic is closed on " + DAYS[CONFIG.closedDay] + ". Choose another day." : "");
+  $("bubble").textContent = message();
+}
+form.addEventListener("input", refresh);
+form.addEventListener("change", refresh);
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const url = waLink(CONFIG.clinicWhatsApp, message());
+  const win = window.open(url, "_blank");
+  if (win) win.opener = null; else location.href = url;
+  $("status").textContent = "WhatsApp is opening. Press send there to finish your request.";
+});
+refresh();
+
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([e]) => $("mobileCta").classList.toggle("away", e.isIntersecting)).observe($("book"));
+}
+
+/* 3D spine */
+function startSpine() {
+  const canvas = $("spine"), box = canvas.parentElement, slider = $("posture");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x0f5b50, 0.7));
+  const key = new THREE.DirectionalLight(0xfff3dc, 1.0); key.position.set(5, 7, 8); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x9fe3d2, 0.6); rim.position.set(-7, 2, -5); scene.add(rim);
+
+  const color = hex => new THREE.Color(hex).convertSRGBToLinear();
+  const bone = new THREE.MeshStandardMaterial({ color: color(0xf2e6cc), roughness: 0.6 });
+  const healthy = color(0x7cc7b3), sore = color(0xe8571f);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  const profile = [[0, -.5], [.9, -.5], [1, -.4], [.84, 0], [1, .4], [.9, .5], [0, .5]].map(p => new THREE.Vector2(p[0], p[1]));
+  const bodyGeo = new THREE.LatheGeometry(profile, 28);
+  const archGeo = new THREE.TorusGeometry(.62, .17, 10, 24);
+  const wingGeo = new THREE.CylinderGeometry(.55, 1, 1, 12); wingGeo.translate(0, .5, 0);
+  const discGeo = new THREE.CylinderGeometry(1, 1, 1, 28);
+
+  const COUNT = 24, spine = new THREE.Group(), bones = [];
+  scene.add(spine);
+
+  for (let i = 0; i < COUNT; i++) {
+    const f = i / (COUNT - 1), r = lerp(.38, .18, f), h = lerp(.36, .19, f), gap = lerp(.11, .055, f);
+    const thoracic = i >= 5 && i < 17, g = new THREE.Group();
+
+    const body = new THREE.Mesh(bodyGeo, bone); body.scale.set(r, h, r * 1.25); g.add(body);
+    const arch = new THREE.Mesh(archGeo, bone); arch.rotation.x = Math.PI / 2; arch.position.x = -r * 1.15; arch.scale.setScalar(r); g.add(arch);
+
+    const tail = new THREE.Mesh(wingGeo, bone);
+    tail.position.x = -r * 1.65;
+    tail.rotation.z = Math.PI / 2 + (thoracic ? .75 : .2);
+    tail.scale.set(r * .28, thoracic ? .5 : r * 1.15, r * .2);
+    g.add(tail);
+
+    [-1, 1].forEach(side => {
+      const wing = new THREE.Mesh(wingGeo, bone);
+      wing.position.set(-r, 0, side * r * .5);
+      wing.rotation.x = side * Math.PI / 2;
+      wing.scale.set(r * .22, r * 1.25, r * .22);
+      g.add(wing);
+    });
+
+    const disc = new THREE.Mesh(discGeo, new THREE.MeshStandardMaterial({ color: healthy.clone(), roughness: .45 }));
+    disc.scale.set(r * .95, gap, r * 1.18);
+    spine.add(g, disc);
+    const strain = Math.max(Math.exp(-((i - 1) ** 2) / 8), Math.exp(-((i - 18) ** 2) / 8));
+    bones.push({ g, disc, h, gap, strain });
+  }
+  const sacrum = new THREE.Mesh(new THREE.CylinderGeometry(.38, .1, 1.05, 22), bone);
+  sacrum.scale.z = 1.35; spine.add(sacrum);
+
+  /* Forward tilt at L5, T12, C7 and C1 */
+  const AT = [0, 5, 17, 23], UP = [.3, -.25, .32, -.1], DOWN = [-.15, .22, .8, .45];
+  function tilt(i, s) {
+    const k = i < 5 ? 0 : i < 17 ? 1 : 2;
+    let t = (i - AT[k]) / (AT[k + 1] - AT[k]); t = t * t * (3 - 2 * t);
+    return lerp(lerp(UP[k], UP[k + 1], t), lerp(DOWN[k], DOWN[k + 1], t), s);
+  }
+  function pose(s) {
+    let x = 0, y = 0, sum = 0;
+    const base = tilt(0, s) + .25;
+    sacrum.rotation.z = -base;
+    sacrum.position.set(-Math.sin(base) * .53, -Math.cos(base) * .53, 0);
+    bones.forEach((b, i) => {
+      const a = tilt(i, s), ux = Math.sin(a), uy = Math.cos(a);
+      b.disc.position.set(x + ux * b.gap / 2, y + uy * b.gap / 2, 0); b.disc.rotation.z = -a;
+      x += ux * b.gap; y += uy * b.gap;
+      b.g.position.set(x + ux * b.h / 2, y + uy * b.h / 2, 0); b.g.rotation.z = -a;
+      x += ux * b.h; y += uy * b.h; sum += x;
+      b.disc.material.color.copy(healthy).lerp(sore, s * b.strain);
+    });
+    spine.position.set(-sum / COUNT * .7, 0, 0);
+  }
+
+  const pivot = new THREE.Group(); pivot.position.y = -3.75; scene.add(pivot); pivot.add(spine);
+
+  function resize() {
+    const w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    const half = Math.tan(Math.PI / 12);
+    camera.position.z = Math.max(5.2 / half, 2.9 / (half * camera.aspect));
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(box); else addEventListener("resize", resize);
+
+  let slouch = calm ? 0 : 1, target = slouch, intro = !calm, yaw = .5, dragX = null, visible = true, lastText = "";
+  if (intro) setTimeout(() => { if (intro) target = 0; }, 600);
+
+  function describe() {
+    const v = Number(slider.value);
+    const t = v > 70 ? "Upright: the load is shared more evenly."
+      : v > 30 ? "Halfway: the discs in orange start to take more load."
+      : "Slouched: the lower back and neck take more load.";
+    if (t !== lastText) { $("postureText").textContent = t; lastText = t; }
+  }
+  describe();
+  slider.addEventListener("input", () => { intro = false; target = 1 - slider.value / 100; describe(); });
+
+  canvas.addEventListener("pointerdown", e => { dragX = e.clientX; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => { if (dragX !== null) { yaw += (e.clientX - dragX) * .01; dragX = e.clientX; } });
+  ["pointerup", "pointercancel"].forEach(n => canvas.addEventListener(n, () => dragX = null));
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(canvas);
+
+  function frame(ms) {
+    requestAnimationFrame(frame);
+    if (!visible) return;
+    slouch = calm ? target : slouch + (target - slouch) * (intro ? .035 : .12);
+    if (intro) {
+      slider.value = Math.round((1 - slouch) * 100);
+      if (target === 0 && slouch < .005) { intro = false; slider.value = 100; describe(); }
+    }
+    pose(slouch);
+    pivot.rotation.y = yaw + (calm || dragX !== null ? 0 : Math.sin(ms * .0005) * .15);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+try {
+  if (!window.THREE) throw new Error("3D library did not load");
+  startSpine();
+} catch (err) {
+  document.documentElement.classList.add("no-3d");
+}
+</script>
+</body>
+</html>
