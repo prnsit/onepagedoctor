@@ -2,500 +2,652 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OnePageDoctor demo site | Spine and joint doctor</title>
-<meta name="description" content="A demo one-page doctor website by OnePageDoctor, with WhatsApp appointment requests.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OnePageDoctor demo site</title>
+<meta name="description" content="A demo doctor website by OnePageDoctor, with 3D visuals and WhatsApp booking.">
+<meta name="theme-color" content="#ffd0cb">
 <!-- Keeps the fictional demo out of Google. Delete this line for a real doctor's site. -->
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --drape:#0f5b50; --drape-deep:#0a443c; --mist:#dcebe6;
-  --bone:#f2e6cc; --ink:#0b2b29; --iodine:#a8431a; --white:#fff;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{margin:0;background:var(--white);color:var(--ink);font:400 1.125rem/1.6 "Anek Latin",system-ui,sans-serif}
-h1,h2,h3,p,dl,dd{margin:0}
-h1,h2{font-stretch:88%;font-weight:680;line-height:1;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(2.9rem,6.6vw,5.6rem)}
-h2{font-size:clamp(2.1rem,4.2vw,3.5rem)}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--iodine);outline-offset:3px}
-.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
-.skip{position:absolute;left:-999px}
-.skip:focus{left:1rem;top:1rem;z-index:20;background:#fff;padding:.5rem 1rem}
+:root{--bg:#ffd0cb;--ink:#3a0a14;--accent:#c2162f;--soft:#ffeceA;--p:0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 Mukta,system-ui,sans-serif;overflow:hidden;transition:background-color .7s}
+h1,h2,h3,p,dl,dd,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3,.brand{font-family:"Baloo 2",system-ui,sans-serif}
+h1{font-size:clamp(2.1rem,8.5vw,3.3rem);font-weight:800;line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:800;line-height:1;letter-spacing:-.015em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
-.btn{display:inline-block;border:0;border-radius:.5rem;padding:.8rem 1.4rem;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
-.btn-bone{background:var(--bone);color:var(--ink)}
-.btn-bone:hover{background:#fff}
-.btn-line{color:var(--bone);box-shadow:inset 0 0 0 2px rgba(242,230,204,.55)}
-.btn-line:hover{box-shadow:inset 0 0 0 2px var(--bone)}
+.shell{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:calc(.45rem + env(safe-area-inset-top)) 1.1rem .45rem}
+.demo-bar .brand{font-weight:700;font-size:1.05rem;line-height:1.15}
+.demo-bar small{display:block;font:400 .875rem/1.2 Mukta,sans-serif}
+.demo-bar a{flex:none;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:.45rem 1rem;border-radius:2rem}
 
-.demo-bar{background:var(--bone);font-size:1rem}
-.demo-bar .wrap{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;justify-content:space-between;padding-block:.5rem}
-.demo-bar a{font-weight:650}
-
-.site-head{position:sticky;top:0;z-index:10;background:var(--drape);color:var(--bone)}
-.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:.8rem}
-.brand{font-weight:700;font-size:1.25rem;text-decoration:none}
-.site-head nav{display:flex;gap:1.6rem}
-.site-head nav a{text-decoration:none}
-.site-head nav a:hover{text-decoration:underline;text-underline-offset:.3em}
-
-.hero{background:var(--drape);color:var(--bone);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;min-height:min(800px,calc(100svh - 6.5rem))}
-.hero-copy{align-self:center;padding-block:3rem}
-.hero-copy p{max-width:34rem;margin:1.6rem 0 2rem;font-size:1.25rem}
-.actions{display:flex;flex-wrap:wrap;gap:.8rem}
-.stage{display:flex;flex-direction:column;min-height:600px;padding-bottom:1.8rem}
+.app{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,.82fr) minmax(0,1.18fr)}
+.stage{min-height:0;min-width:0;display:flex;flex-direction:column}
 .canvas-box{position:relative;flex:1;min-height:0}
-.canvas-box canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom;cursor:grab}
+.canvas-box canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pinch-zoom;cursor:grab}
 .canvas-box canvas:active{cursor:grabbing}
-.posture{max-width:26rem;width:100%;margin-inline:auto}
-.posture-row{display:flex;align-items:center;gap:.9rem;font-weight:600}
-.posture input{flex:1;min-width:0;height:2rem;accent-color:var(--bone)}
-.posture input:focus-visible{outline-color:var(--bone)}
-.posture output{display:block;min-height:3.2em;text-align:center;font-size:1.05rem}
-.no-3d .stage{display:none}
-.no-3d .hero .wrap{grid-template-columns:1fr;min-height:0}
+.picker{display:flex;justify-content:center;gap:.45rem;padding:.2rem .8rem .8rem;transition:opacity .3s,visibility .3s}
+.picker button{border:0;border-radius:2rem;padding:.4rem .95rem;background:rgba(255,255,255,.62);font-weight:600;transition:transform .2s,background-color .2s}
+.picker button:active{transform:scale(.93)}
+.picker button[aria-pressed=true]{background:var(--ink);color:#fff}
+.stage.quiet .picker,.locked .picker{opacity:0;visibility:hidden}
+.no-3d .canvas-box{display:none}
+.no-3d .app{grid-template-rows:auto minmax(0,1fr)}
 
-.about{padding-block:clamp(4rem,9vw,7.5rem)}
-.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
-.portrait{aspect-ratio:5/6;background:var(--mist);border-radius:14rem 14rem .5rem .5rem;overflow:hidden}
-.portrait svg,.portrait img{display:block;width:100%;height:100%;object-fit:cover}
-.about p{max-width:38rem;margin-top:1.3rem}
-.facts{margin-top:2rem;max-width:38rem}
-.facts div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.6rem 0}
-.facts dt{font-weight:650}
+.panel{min-height:0;min-width:0;display:flex;flex-direction:column;background:#fff;border-radius:2rem 2rem 0 0;overflow:hidden}
+.screens{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.screens::-webkit-scrollbar{display:none}
+.screen{flex:0 0 100%;min-width:0;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:1.5rem 1.4rem 1.8rem;overscroll-behavior-y:contain}
 
-.care{background:var(--mist);padding-block:clamp(4rem,9vw,7rem)}
-.care .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,5.5rem)}
-.care-intro p{margin-top:1.2rem;max-width:26rem}
-details{border-bottom:2px solid rgba(15,91,80,.25)}
-summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;font-size:1.45rem;font-weight:650;line-height:1.2;cursor:pointer;list-style:none}
+.doctor{display:flex;align-items:center;gap:.85rem;margin-bottom:1.1rem}
+.avatar{flex:none;width:3.6rem;height:3.6rem;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--accent);color:#fff;font:700 1.35rem/1 "Baloo 2",sans-serif;transition:background-color .7s}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.doctor strong{display:block;font-size:1.15rem;line-height:1.25}
+.lead{margin:.8rem 0 1.3rem;font-size:1.125rem;max-width:34rem}
+.cta{display:block;width:100%;border:0;border-radius:1.1rem;padding:.95rem 1.2rem;background:var(--accent);color:#fff;font-weight:700;font-size:1.15rem;transition:transform .15s,background-color .7s}
+.cta:active{transform:scale(.97)}
+.facts{margin-top:1.4rem}
+.facts div{display:grid;grid-template-columns:7.5rem 1fr;gap:.8rem;padding:.3rem 0}
+.facts dt{font-weight:700}
+
+.care-list{margin-top:1rem}
+details{border-radius:1.1rem;transition:background-color .25s;margin-inline:-.9rem;padding-inline:.9rem}
+details[open]{background:var(--soft)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 0;font:700 1.3rem/1.2 "Baloo 2",sans-serif;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.8rem;font-weight:400;line-height:1}
-details[open] summary::after{content:"\2212"}
-details p{max-width:38rem;padding-bottom:1.4rem}
-.urgent{margin-top:2rem;padding:1.1rem 1.3rem;background:#fff;border-left:.4rem solid var(--iodine)}
+summary::after{content:"";width:.6rem;height:.6rem;margin-right:.2rem;border:solid var(--accent);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{padding-bottom:1rem}
+.urgent{margin-top:1.1rem;padding:.9rem 1.1rem;background:var(--ink);color:#fff;border-radius:1.1rem}
 
-.visit{padding-block:clamp(4rem,9vw,7rem)}
-.visit-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,5.5rem);margin-top:2.2rem}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:.5rem .7rem;font-weight:400}
-tr.today{background:var(--bone)}
-tr.today th,tr.today td{font-weight:700}
-.place h3{font-size:1.45rem;line-height:1.2}
-.place p{margin:.5rem 0 1.2rem}
-.place a{font-weight:650}
+.hours{width:100%;border-collapse:collapse;margin:1.1rem 0}
+.hours th,.hours td{text-align:left;vertical-align:top;padding:.32rem 0;font-weight:400}
+.hours td{text-align:right}
+.hours .today>*{font-weight:700;color:var(--accent)}
+.place{padding:1rem 1.1rem;background:var(--soft);border-radius:1.1rem}
+.place a{font-weight:700;color:var(--accent)}
 
-.book{background:var(--drape-deep);color:var(--bone);padding-block:clamp(4rem,9vw,7rem)}
-.book .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,5.5rem)}
-.book-intro{margin:1rem 0 2rem;max-width:32rem}
-.field{margin-bottom:1.2rem}
-.field label,legend{display:block;font-weight:650;margin-bottom:.35rem;padding:0}
-.field input,.field select{width:100%;min-height:3.1rem;padding:.55rem .8rem;border:0;border-radius:.4rem;background:#fff;color:var(--ink);font:inherit}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-fieldset{border:0;margin:0 0 1.6rem;padding:0}
-.radios{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
-.radios label{display:flex;align-items:center;gap:.5rem;min-height:2.6rem}
-.radios input{width:1.25rem;height:1.25rem;accent-color:var(--bone)}
-.book :focus-visible{outline-color:#fff}
-.form-note{margin-top:1rem;font-size:1rem}
-.preview{align-self:center}
-.preview h3{font-size:1.2rem;margin-bottom:.8rem}
-.bubble{background:#fff;color:var(--ink);padding:1.2rem 1.4rem;border-radius:1.1rem 1.1rem .2rem 1.1rem;white-space:pre-line;overflow-wrap:anywhere;min-height:11rem}
+legend,.label{display:block;font-weight:700;margin:1.1rem 0 .45rem;padding:0}
+.days,.times{display:flex;gap:.5rem}
+.days{overflow-x:auto;margin-inline:-1.4rem;padding:.25rem 1.4rem .4rem;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.times{flex-wrap:wrap}
+.pick{position:relative;flex:none}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:2.8rem;padding:.3rem 1rem;border-radius:1rem;background:var(--soft);font-weight:600;line-height:1.15;text-align:center;transition:transform .2s,background-color .2s}
+.days .pick span{min-width:4.1rem;padding-block:.55rem}
+.days b{font:800 1.5rem/1 "Baloo 2",sans-serif}
+.pick input:checked+span{background:var(--accent);color:#fff;transform:scale(1.04)}
+.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.name{width:100%;min-height:3.2rem;padding:.5rem 1rem;border:2px solid transparent;border-radius:1rem;background:var(--soft)}
+.name::placeholder{color:var(--ink);opacity:.65}
+.book-btn{margin-top:1.4rem}
+.note{margin-top:.8rem}
 
-footer{padding:2.2rem 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
-.mobile-cta{display:none}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:.45rem .7rem calc(.45rem + env(safe-area-inset-bottom));border-top:1px solid var(--soft)}
+.tabs::before{content:"";position:absolute;top:.45rem;bottom:calc(.45rem + env(safe-area-inset-bottom));left:.7rem;width:calc((100% - 1.4rem)/4);border-radius:1.1rem;background:var(--soft);transform:translateX(calc(var(--p)*100%))}
+.tabs button{position:relative;border:0;background:none;display:grid;justify-items:center;gap:.1rem;padding:.4rem 0;border-radius:1.1rem;font-size:.9375rem;line-height:1.2}
+.tabs svg{width:1.55rem;height:1.55rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.tabs [aria-current]{font-weight:700;color:var(--accent)}
+.tabs [aria-current] svg{transform:translateY(-2px) scale(1.14)}
 
-@media (max-width:860px){
-  .site-head nav{display:none}
-  .hero .wrap,.about .wrap,.care .wrap,.visit-grid,.book .wrap{grid-template-columns:minmax(0,1fr)}
-  .hero-copy{padding-block:3rem 0}
-  .stage{min-height:540px}
-  .portrait{max-width:21rem}
-  .facts div{grid-template-columns:1fr;gap:0}
-  footer{padding-bottom:6.5rem}
-  .mobile-cta{display:block;position:fixed;z-index:9;left:1rem;right:1rem;bottom:1rem;text-align:center;box-shadow:0 0 0 3px var(--drape)}
-  .mobile-cta.away{display:none}
+/* Laptop, tablet in landscape, and phones held sideways */
+@media (min-width:900px),(orientation:landscape) and (max-height:560px){
+  .app,.no-3d .app{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.3fr) minmax(330px,.8fr)}
+  .no-3d .stage{justify-content:center}
+  .panel{border-radius:2rem;margin:0 1.1rem 1.1rem 0}
+  .picker{padding-bottom:1.6rem}
 }
-@media (max-width:420px){.pair{grid-template-columns:1fr;gap:0}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (min-width:900px){
+  .screen{padding:2.4rem 2.4rem 2rem}
+  .days{margin-inline:-2.4rem;padding-inline:2.4rem}
+  .demo-bar{padding-inline:1.6rem}
+  .picker button{padding:.6rem 1.4rem;font-size:1.15rem}
+  h1{font-size:clamp(2.6rem,4vw,4rem)}
+  h2{font-size:2.8rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="demo-bar">
+    <div class="brand">OnePageDoctor demo site<small id="demoNote">The doctor and clinic are fictional</small></div>
+    <a id="seller" target="_blank" rel="noopener">Get yours</a>
+  </header>
 
-<div class="demo-bar"><div class="wrap">
-  <span><strong>OnePageDoctor demo site.</strong> <span id="demoNote">This doctor and clinic are fictional.</span></span>
-  <a id="sellerTop" href="#" target="_blank" rel="noopener">Get a page like this</a>
-</div></div>
+  <main class="app">
+    <section class="stage" id="stage" aria-label="3D model">
+      <div class="canvas-box"><canvas id="scene" role="img" aria-label="Animated 3D model made of small beads"></canvas></div>
+      <div class="picker" id="picker" role="group" aria-label="Choose a speciality"></div>
+    </section>
 
-<header class="site-head"><div class="wrap">
-  <a class="brand" href="#main" data-name></a>
-  <nav aria-label="Main">
-    <a href="#about">About</a><a href="#care">Conditions</a><a href="#visit">Timings</a>
-  </nav>
-  <a class="btn btn-bone" href="#book">Book a visit</a>
-</div></header>
+    <div class="panel">
+      <div class="screens" id="screens">
+        <section class="screen" aria-label="Home">
+          <div class="doctor">
+            <div class="avatar" id="avatar"></div>
+            <div><strong id="docName"></strong><span id="quals"></span></div>
+          </div>
+          <h1 id="headline"></h1>
+          <p class="lead" id="lead"></p>
+          <button class="cta" type="button" data-go="3">Book a visit</button>
+          <dl class="facts">
+            <div><dt>City</dt><dd id="city"></dd></div>
+            <div><dt>Languages</dt><dd id="langs"></dd></div>
+            <div><dt>Registration</dt><dd id="reg"></dd></div>
+          </dl>
+        </section>
 
-<main id="main">
-  <section class="hero"><div class="wrap">
-    <div class="hero-copy">
-      <h1>Back pain, explained before it is treated.</h1>
-      <p><span data-name></span> sees people with back, neck and joint pain in <span data-city></span>. You will understand what is wrong, then choose the next step together.</p>
-      <div class="actions">
-        <a class="btn btn-bone" href="#book">Book a visit</a>
-        <a class="btn btn-line" href="#visit">See timings</a>
+        <section class="screen" aria-label="Care">
+          <h2>What do you need help with?</h2>
+          <div class="care-list" id="careList"></div>
+          <p class="urgent" id="urgent"></p>
+        </section>
+
+        <section class="screen" aria-label="Timings">
+          <h2 id="openNow"></h2>
+          <p id="openNext"></p>
+          <table class="hours"><tbody id="hours"></tbody></table>
+          <div class="place">
+            <h3 id="clinic"></h3>
+            <p id="address"></p>
+            <p>First visit: <strong id="fee"></strong></p>
+            <a id="map" target="_blank" rel="noopener">Open in Google Maps</a>
+          </div>
+        </section>
+
+        <section class="screen" aria-label="Book">
+          <h2>Pick a day and time</h2>
+          <form id="form">
+            <fieldset><legend>Day</legend><div class="days" id="days"></div></fieldset>
+            <fieldset><legend>Time</legend><div class="times" id="times"></div></fieldset>
+            <label class="label" for="pname">Your name</label>
+            <input class="name" id="pname" autocomplete="name" maxlength="60" placeholder="Full name" required>
+            <fieldset><legend>Visit</legend><div class="times">
+              <label class="pick"><input type="radio" name="visit" value="First visit" checked><span>First visit</span></label>
+              <label class="pick"><input type="radio" name="visit" value="Returning patient"><span>I've been before</span></label>
+            </div></fieldset>
+            <button class="cta book-btn" type="submit">Send on WhatsApp</button>
+            <p class="note" id="status" role="status">Please leave out medical details. Your visit is booked once the clinic replies.</p>
+          </form>
+        </section>
       </div>
-    </div>
-    <div class="stage">
-      <div class="canvas-box"><canvas id="spine" role="img" aria-label="3D model of a human spine that bends and straightens with the posture slider"></canvas></div>
-      <div class="posture">
-        <div class="posture-row">
-          <span>Slouched</span>
-          <input id="posture" type="range" min="0" max="100" value="100" aria-label="Posture, from slouched to upright">
-          <span>Upright</span>
-        </div>
-        <output id="postureText" for="posture"></output>
-      </div>
-    </div>
-  </div></section>
 
-  <section class="about" id="about"><div class="wrap">
-    <div class="portrait" id="portrait">
-      <svg viewBox="0 0 400 480" role="img" aria-label="Illustration of a doctor">
-        <path d="M40 480c0-96 52-142 118-158h84c66 16 118 62 118 158z" fill="#fff"/>
-        <path d="M158 318l42 72 42-72-12-18h-60z" fill="#0f5b50"/>
-        <path d="M168 262h64v48c0 24-64 24-64 0z" fill="#a86d4b"/>
-        <path d="M128 178c0-62 32-92 72-92s72 30 72 92c0 66-34 108-72 108s-72-42-72-108z" fill="#bd8059"/>
-        <path d="M122 190c-12-84 26-126 82-126 54 0 88 42 74 126-8-34-20-50-38-58-32 12-72 12-94 2-14 10-20 28-24 56z" fill="#1d2524"/>
-        <path d="M154 172q16-10 32 0M214 172q16-10 32 0" fill="none" stroke="#1d2524" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="170" cy="190" r="5" fill="#1d2524"/><circle cx="230" cy="190" r="5" fill="#1d2524"/>
-        <path d="M200 194l-6 26h12" fill="none" stroke="#8f583a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M176 240q24 20 48 0" fill="none" stroke="#7b3c28" stroke-width="5" stroke-linecap="round"/>
-        <path d="M158 318l-26 34 46 54M242 318l26 34-46 54" fill="none" stroke="#b9cdc7" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M146 326c-12 60 0 92 32 96M254 326c10 40 8 66 0 86" fill="none" stroke="#0b2b29" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="254" cy="424" r="14" fill="#f2e6cc" stroke="#0b2b29" stroke-width="7"/>
-      </svg>
+      <nav class="tabs" id="tabs" aria-label="Main">
+        <button type="button" data-go="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+        <button type="button" data-go="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4h5v5.500H20v5h-5.500V20h-5v-5.500H4v-5h5.500z"/></svg>Care</button>
+        <button type="button" data-go="2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Timings</button>
+        <button type="button" data-go="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 19 17h-8l-5 4v-4H5a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 5 5z"/></svg>Book</button>
+      </nav>
     </div>
-    <div>
-      <h2>Meet <span data-name></span></h2>
-      <p>Most people arrive worried about surgery. The first visit is for listening, examining how you move, and going through any scans you already have, in plain language.</p>
-      <p>If exercises or medicine are a sensible first step, you will start there. If you need something more, you will hear why.</p>
-      <dl class="facts">
-        <div><dt>Qualifications</dt><dd id="quals"></dd></div>
-        <div><dt>Registration</dt><dd id="reg"></dd></div>
-        <div><dt>Languages</dt><dd id="langs"></dd></div>
-      </dl>
-    </div>
-  </div></section>
-
-  <section class="care" id="care"><div class="wrap">
-    <div class="care-intro">
-      <h2>What brings you in?</h2>
-      <p>Open the one closest to your problem to see what the first visit covers.</p>
-    </div>
-    <div>
-      <details open><summary>Lower back pain</summary><p>We check how you bend, walk and sit, and whether a nerve is involved. Many people do not need a scan straight away.</p></details>
-      <details><summary>Neck pain and stiffness</summary><p>We look at your movement, your desk and phone habits, and any tingling in the arms. You leave with a short exercise plan if it suits you.</p></details>
-      <details><summary>Knee and hip pain</summary><p>We test strength and movement, then discuss activity changes, physiotherapy, medicine and other options.</p></details>
-      <details><summary>Sports injuries</summary><p>We find out what was injured and how badly, then plan a step-by-step return to your sport.</p></details>
-      <details><summary>A second opinion on surgery</summary><p>Bring your reports and scans. We go through the reasons for surgery, the risks and the alternatives.</p></details>
-      <p class="urgent"><strong>Go to a hospital now</strong> if back pain comes with new leg weakness, numbness around the groin, or trouble controlling your bladder or bowels.</p>
-    </div>
-  </div></section>
-
-  <section class="visit" id="visit"><div class="wrap">
-    <h2>Timings and location</h2>
-    <div class="visit-grid">
-      <table><caption class="skip">Clinic timings</caption><tbody id="hours"></tbody></table>
-      <div class="place">
-        <h3 id="clinic"></h3>
-        <p id="address"></p>
-        <p>First visit: <strong id="fee"></strong></p>
-        <p><a id="map" target="_blank" rel="noopener">Open in Google Maps</a></p>
-        <p id="phoneRow" hidden><a id="phone"></a></p>
-      </div>
-    </div>
-  </div></section>
-
-  <section class="book" id="book"><div class="wrap">
-    <form id="form">
-      <h2>Book a visit</h2>
-      <p class="book-intro">Choose a time that suits you. WhatsApp will open with your request ready to send.</p>
-      <div class="field"><label for="pname">Your name</label><input id="pname" autocomplete="name" maxlength="60" required></div>
-      <div class="pair">
-        <div class="field"><label for="pdate">Preferred date</label><input id="pdate" type="date" required></div>
-        <div class="field"><label for="ptime">Preferred time</label>
-          <select id="ptime" required>
-            <option value="">Choose a time</option>
-            <option>10 am to 11 am</option><option>11 am to 1 pm</option>
-            <option>5 pm to 6 pm</option><option>6 pm to 8 pm</option>
-          </select></div>
-      </div>
-      <fieldset><legend>Have you visited before?</legend><div class="radios">
-        <label><input type="radio" name="visit" value="First visit" checked> No, first visit</label>
-        <label><input type="radio" name="visit" value="Returning patient"> Yes, I have</label>
-      </div></fieldset>
-      <button class="btn btn-bone" type="submit">Send on WhatsApp</button>
-      <p class="form-note" id="status" role="status">Please leave out medical details. Your time is booked once the clinic replies.</p>
-    </form>
-    <div class="preview"><h3>Your message</h3><div class="bubble" id="bubble"></div></div>
-  </div></section>
-</main>
-
-<footer><div class="wrap">
-  <span>OnePageDoctor demo site. For demonstration only, not medical advice.</span>
-  <a id="sellerBottom" href="#" target="_blank" rel="noopener">Get a page like this for your clinic</a>
-</div></footer>
-<a class="btn btn-bone mobile-cta" id="mobileCta" href="#book">Book a visit</a>
+  </main>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* ---------- EDIT THIS PART ---------- */
+/* ============ EDIT THIS PART ============ */
 const CONFIG = {
-  sellerWhatsApp: "",   // YOUR number with country code, digits only. Example: "919800000000"
-  clinicWhatsApp: "",   // Clinic's number. If empty, WhatsApp asks whom to send to.
-  phone: "",            // Example: "+91 98000 00000". Hidden if empty.
+  sellerWhatsApp: "",     // YOUR number with country code, digits only. Example: "919800000000"
+  clinicWhatsApp: "",     // Clinic's number. If empty, WhatsApp asks whom to send to.
   name: "Dr. Aarav Mehta",
   city: "Ahmedabad",
-  photo: "",            // Link to a photo you have permission to use
-  qualifications: "MBBS, MS Orthopaedics (sample)",
-  registration: "The doctor's registration number goes here",
-  languages: "Gujarati, Hindi and English",
-  clinic: "Sample Spine and Joint Clinic",
+  photo: "",              // Link to a photo you have permission to use
+  languages: "Gujarati, Hindi, English",
+  registration: "Registration number goes here",
+  clinic: "Sample Clinic",
   address: "Clinic address goes here",
   fee: "₹800 (sample)",
-  closedDay: 0,         // 0 = Sunday, 1 = Monday ... 6 = Saturday
-  hours: "10 am to 1 pm, 5 pm to 8 pm"
+  timeZone: "Asia/Kolkata",
+  closedDay: 0,           // 0 = Sunday ... 6 = Saturday
+  hours: [[10, 13], [17, 20]],  // 24-hour clock
+  startWith: "heart",     // heart, dental, bones or eyes
+  lockSpeciality: false   // true hides the speciality buttons for a real client
 };
-/* ------------------------------------ */
+
+const TYPES = {
+  heart: {
+    label: "Heart", bg: "#ffd0cb", ink: "#3a0a14", accent: "#c2162f", soft: "#ffecea",
+    beads: ["#d3122f", "#e8304b", "#b80d28", "#f2566c"], quals: "MD, DM Cardiology (sample)",
+    title: "Your heart, checked and clearly explained.",
+    lead: "For blood pressure, chest discomfort or a family history of heart disease. Find out where you stand and what to do next.",
+    care: [["High blood pressure", "We check your readings over time, look at daily habits, and discuss whether medicine would help."],
+           ["Chest discomfort", "We ask when it happens, examine you, and decide which heart tests are needed."],
+           ["Heart check-up", "We review your risk factors, such as cholesterol, diabetes and family history."]],
+    urgent: "Call emergency services now (112 in India) for chest pain with sweating, breathlessness, or pain spreading to the arm or jaw."
+  },
+  dental: {
+    label: "Dental", bg: "#b9e4f4", ink: "#06303f", accent: "#046a87", soft: "#e6f5fa",
+    beads: ["#ffffff", "#f4fafc", "#ffffff", "#e9f3f6"], quals: "BDS, MDS (sample)",
+    title: "Dental visits that start with a conversation.",
+    lead: "Nervous about the dentist? You will hear what we see, what it costs and what can wait before any treatment begins.",
+    care: [["Tooth pain", "We find the cause first, then talk through a filling, root canal treatment or other options."],
+           ["Cleaning and gum care", "We check your gums, remove hardened plaque and show you what to change at home."],
+           ["Straighter teeth", "We examine your bite and compare braces and aligners for your case."]],
+    urgent: "Go to a hospital now if swelling in your face or mouth makes it hard to breathe or swallow."
+  },
+  bones: {
+    label: "Bones", bg: "#ffd97d", ink: "#3b2500", accent: "#964600", soft: "#fff3d6",
+    beads: ["#fff8e8", "#fbeecb", "#fffdf6", "#f3e2b8"], quals: "MS Orthopaedics (sample)",
+    title: "Find out why it hurts, then plan your way back.",
+    lead: "For back, knee, shoulder and sports problems. We examine how you move and start with the simplest sensible treatment.",
+    care: [["Back and neck pain", "We check movement and nerves. Many people do not need a scan straight away."],
+           ["Knee and hip pain", "We test strength and movement, then discuss exercise, medicine and other options."],
+           ["Sports injuries", "We find out what was injured, then plan a step-by-step return to your sport."]],
+    urgent: "Go to a hospital now for a badly bent limb, a bone through the skin, or back pain with new leg weakness or loss of bladder control."
+  },
+  eyes: {
+    label: "Eyes", bg: "#c9d3ff", ink: "#131a4a", accent: "#3344c4", soft: "#edf0ff",
+    beads: ["#ffffff", "#f6f8ff", "#ffffff", "#eef1ff"], quals: "MS Ophthalmology (sample)",
+    title: "See clearly what your eyes need.",
+    lead: "For blurred vision, tired eyes and regular check-ups. You will see your results and understand them before you leave.",
+    care: [["Blurred vision", "We test your sight, check the health of your eyes and explain whether glasses would help."],
+           ["Cataract", "We measure how much it affects daily life and discuss when surgery is worth considering."],
+           ["Diabetes eye check", "We look at the back of the eye for early changes, even when your sight seems fine."]],
+    urgent: "Go to a hospital now for sudden loss of vision, an eye injury or a chemical splash. Rinse a splash with clean water straight away."
+  }
+};
+/* ======================================== */
 
 const $ = id => document.getElementById(id);
-const digits = s => String(s).replace(/\D/g, "");
-const waLink = (num, text) => "https://wa.me/" + digits(num) + "?text=" + encodeURIComponent(text);
+const set = (id, text) => $(id).textContent = text;
+const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const waLink = (num, text) => "https://wa.me/" + String(num).replace(/\D/g, "") + "?text=" + encodeURIComponent(text);
+let spine3D = null;   // filled in once the 3D scene starts
+let type = CONFIG.startWith;
 
-/* Personalised demo link: yoursite.com/?name=Dr. Priya Shah&city=Surat */
-const params = new URLSearchParams(location.search);
-const guest = (params.get("name") || "").trim().slice(0, 60);
-const guestCity = (params.get("city") || "").trim().slice(0, 40);
-if (guestCity) CONFIG.city = guestCity;
+/* Personal demo link: ?name=Dr. Priya Shah&city=Surat&type=dental */
+const q = new URLSearchParams(location.search);
+const guest = (q.get("name") || "").trim().slice(0, 50);
+if (q.get("city")) CONFIG.city = q.get("city").trim().slice(0, 40);
+if (Object.prototype.hasOwnProperty.call(TYPES, q.get("type") || "")) type = q.get("type");
 if (guest) {
   CONFIG.name = guest;
-  CONFIG.qualifications = "Your qualifications go here";
-  CONFIG.registration = "Your registration number goes here";
-  CONFIG.languages = "The languages you speak go here";
   CONFIG.clinic = "Your clinic name";
-  $("demoNote").textContent = "A sample prepared for " + guest + ". All details are placeholders.";
+  CONFIG.languages = "Languages you speak";
+  set("demoNote", "Sample for " + guest);
 }
 
-document.querySelectorAll("[data-name]").forEach(e => e.textContent = CONFIG.name);
-document.querySelectorAll("[data-city]").forEach(e => e.textContent = CONFIG.city);
-$("quals").textContent = CONFIG.qualifications;
-$("reg").textContent = CONFIG.registration;
-$("langs").textContent = CONFIG.languages;
-$("clinic").textContent = CONFIG.clinic;
-$("address").textContent = CONFIG.address + ", " + CONFIG.city;
-$("fee").textContent = CONFIG.fee;
+set("docName", CONFIG.name); set("city", CONFIG.city); set("langs", CONFIG.languages);
+set("reg", CONFIG.registration); set("clinic", CONFIG.clinic); set("fee", CONFIG.fee);
+set("address", CONFIG.address + ", " + CONFIG.city);
 $("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.city);
-if (CONFIG.phone) {
-  $("phone").textContent = "Call " + CONFIG.phone;
-  $("phone").href = "tel:+" + digits(CONFIG.phone);
-  $("phoneRow").hidden = false;
-}
+$("seller").href = waLink(CONFIG.sellerWhatsApp, "DEMO: I'd like a one-page website for my clinic.");
+set("avatar", CONFIG.name.replace(/^dr\.?\s*/i, "").split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase());
 if (CONFIG.photo) {
-  const img = new Image();
-  img.alt = CONFIG.name;
-  img.onload = () => $("portrait").replaceChildren(img);
-  img.src = CONFIG.photo;
+  const img = new Image(); img.alt = CONFIG.name;
+  img.onload = () => $("avatar").replaceChildren(img); img.src = CONFIG.photo;
 }
-["sellerTop", "sellerBottom"].forEach(id =>
-  $(id).href = waLink(CONFIG.sellerWhatsApp, "DEMO: I'd like a one-page website for my clinic."));
+if (CONFIG.lockSpeciality) document.body.classList.add("locked");
 
-/* Timings */
+/* Speciality */
+function setType(key) {
+  type = key;
+  const t = TYPES[key], root = document.documentElement.style;
+  ["bg", "ink", "accent", "soft"].forEach(v => root.setProperty("--" + v, t[v]));
+  document.querySelector("meta[name=theme-color]").content = t.bg;
+  set("headline", t.title); set("lead", t.lead); set("urgent", t.urgent);
+  set("quals", guest ? "Your qualifications go here" : t.quals);
+  $("careList").replaceChildren(...t.care.map(([title, text], i) => {
+    const d = el("details"); d.name = "care"; d.open = i === 0;
+    d.append(el("summary", title), el("p", text)); return d;
+  }));
+  [...$("picker").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.type === key));
+  if (spine3D) spine3D.rebuild(true);
+}
+Object.keys(TYPES).forEach(key => {
+  const b = el("button", TYPES[key].label); b.type = "button"; b.dataset.type = key;
+  b.onclick = () => setType(key); $("picker").append(b);
+});
+
+/* Swipe screens and tabs */
+const screens = $("screens"), tabButtons = [...$("tabs").children];
+let progress = 0, tab = -1;
+function onSwipe() {
+  progress = Math.max(0, Math.min(3, screens.scrollLeft / (screens.clientWidth || 1)));
+  document.documentElement.style.setProperty("--p", progress);
+  const now = Math.round(progress);
+  if (now !== tab) {
+    tab = now;
+    tabButtons.forEach((b, i) => i === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+    $("stage").classList.toggle("quiet", tab !== 0);
+  }
+}
+function go(i) { screens.scrollTo({ left: i * screens.clientWidth, behavior: calm ? "auto" : "smooth" }); }
+screens.addEventListener("scroll", onSwipe, { passive: true });
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(Number(b.dataset.go))));
+addEventListener("resize", () => { const keep = tab; requestAnimationFrame(() => { screens.scrollLeft = keep * screens.clientWidth; }); });
+
+/* Clinic time */
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-[1, 2, 3, 4, 5, 6, 0].forEach(d => {
-  const row = $("hours").insertRow();
-  const th = document.createElement("th");
-  const isToday = d === new Date().getDay();
-  th.scope = "row";
-  th.textContent = DAYS[d] + (isToday ? " (today)" : "");
-  row.append(th);
-  row.insertCell().textContent = d === CONFIG.closedDay ? "Closed" : CONFIG.hours;
-  if (isToday) row.className = "today";
-});
-
-/* WhatsApp form */
-const form = $("form"), pdate = $("pdate");
-const now = new Date();
-pdate.min = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
-const asDate = () => new Date(pdate.value + "T00:00");
-
-function message() {
-  const when = pdate.value
-    ? asDate().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) : "...";
-  return "Hello, I'd like to visit " + CONFIG.name + ".\n\n" +
-    "Name: " + ($("pname").value.trim() || "...") + "\n" +
-    "Date: " + when + "\n" +
-    "Time: " + ($("ptime").value || "...") + "\n" +
-    "Visit: " + form.elements.visit.value;
+const hourText = h => ((h % 12) || 12) + (h < 12 ? " am" : " pm");
+function clinicNow() {
+  const o = {};
+  new Intl.DateTimeFormat("en-GB", { timeZone: CONFIG.timeZone, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+    .formatToParts(new Date()).forEach(x => o[x.type] = Number(x.value));
+  o.date = new Date(Date.UTC(o.year, o.month - 1, o.day));
+  o.time = o.hour + o.minute / 60;
+  return o;
 }
-function refresh() {
-  const closed = pdate.value && asDate().getDay() === CONFIG.closedDay;
-  pdate.setCustomValidity(closed ? "The clinic is closed on " + DAYS[CONFIG.closedDay] + ". Choose another day." : "");
-  $("bubble").textContent = message();
+const addDays = (d, n) => new Date(d.getTime() + n * 864e5);
+function showHours() {
+  const n = clinicNow(), today = n.date.getUTCDay();
+  const slot = today === CONFIG.closedDay ? null : CONFIG.hours.find(([a, b]) => n.time >= a && n.time < b);
+  set("openNow", slot ? "Open now" : "Closed right now");
+  let next = slot ? "Open until " + hourText(slot[1]) + " today." : "";
+  for (let i = 0; !next && i < 8; i++) {
+    const d = addDays(n.date, i).getUTCDay();
+    if (d === CONFIG.closedDay) continue;
+    const s = CONFIG.hours.find(([a]) => i > 0 || a > n.time);
+    if (s) next = "Opens " + (i === 0 ? "today" : i === 1 ? "tomorrow" : "on " + DAYS[d]) + " at " + hourText(s[0]) + ".";
+  }
+  set("openNext", next);
+  $("hours").replaceChildren(...[1, 2, 3, 4, 5, 6, 0].map(d => {
+    const tr = el("tr"), th = el("th", DAYS[d]); th.scope = "row";
+    tr.append(th, el("td", d === CONFIG.closedDay ? "Closed" : CONFIG.hours.map(([a, b]) => hourText(a) + " to " + hourText(b)).join(", ")));
+    if (d === today) tr.className = "today";
+    return tr;
+  }));
 }
-form.addEventListener("input", refresh);
-form.addEventListener("change", refresh);
-form.addEventListener("submit", e => {
+showHours(); setInterval(showHours, 60000);
+
+/* Booking */
+const slots = CONFIG.hours.flatMap(([a, b]) => Array.from({ length: b - a }, (_, i) => a + i));
+const fmt = (d, o) => new Intl.DateTimeFormat("en-IN", { timeZone: "UTC", ...o }).format(d);
+function chip(name, value, fill) {
+  const l = el("label"), i = el("input"), s = el("span");
+  l.className = "pick"; i.type = "radio"; i.name = name; i.value = value; i.required = true;
+  fill(s); l.append(i, s); return l;
+}
+function showTimes(isToday) {
+  const t = clinicNow().time;
+  $("times").replaceChildren(...slots.filter(h => !isToday || h > t).map(h => chip("time", hourText(h), s => s.textContent = hourText(h))));
+}
+(function showDays() {
+  const n = clinicNow();
+  for (let i = 0; i < 9; i++) {
+    const d = addDays(n.date, i);
+    if (d.getUTCDay() === CONFIG.closedDay || (i === 0 && !slots.some(h => h > n.time))) continue;
+    const c = chip("day", fmt(d, { weekday: "long", day: "numeric", month: "long" }), s => {
+      s.append(el("small", i === 0 ? "Today" : fmt(d, { weekday: "short" })), el("b", String(d.getUTCDate())), el("small", fmt(d, { month: "short" })));
+    });
+    c.firstChild.addEventListener("change", () => showTimes(i === 0));
+    $("days").append(c);
+  }
+  const first = $("days").querySelector("input");
+  if (first) { first.checked = true; first.dispatchEvent(new Event("change")); }
+})();
+$("form").addEventListener("submit", e => {
   e.preventDefault();
-  const url = waLink(CONFIG.clinicWhatsApp, message());
-  const win = window.open(url, "_blank");
-  if (win) win.opener = null; else location.href = url;
-  $("status").textContent = "WhatsApp is opening. Press send there to finish your request.";
+  const f = new FormData(e.target);
+  const url = waLink(CONFIG.clinicWhatsApp, "Hello, I'd like to book a visit with " + CONFIG.name + ".\n\nName: " + $("pname").value.trim() +
+    "\nDay: " + f.get("day") + "\nTime: " + f.get("time") + "\nVisit: " + f.get("visit"));
+  if (spine3D) spine3D.burst(9);
+  const w = window.open(url, "_blank");
+  if (w) w.opener = null; else location.href = url;
+  set("status", "WhatsApp is opening. Press send there to finish your request.");
 });
-refresh();
 
-if ("IntersectionObserver" in window) {
-  new IntersectionObserver(([e]) => $("mobileCta").classList.toggle("away", e.isIntersecting)).observe($("book"));
-}
-
-/* 3D spine */
-function startSpine() {
-  const canvas = $("spine"), box = canvas.parentElement, slider = $("posture");
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ============ 3D BEADS ============ */
+function start3D() {
+  const canvas = $("scene"), box = canvas.parentElement;
+  const N = Math.min(innerWidth, innerHeight) < 600 ? 1700 : 2400, SIZE = N < 2000 ? .115 : .098;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f9a, .72));
+  const sun = new THREE.DirectionalLight(0xffffff, .75); sun.position.set(-3, 6, 6); scene.add(sun);
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x0f5b50, 0.7));
-  const key = new THREE.DirectionalLight(0xfff3dc, 1.0); key.position.set(5, 7, 8); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x9fe3d2, 0.6); rim.position.set(-7, 2, -5); scene.add(rim);
+  const mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1),
+    new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 70, specular: 0x444444 }), N);
+  mesh.frustumCulled = false;
+  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3);
+  const group = new THREE.Group(); group.add(mesh); scene.add(group);
 
-  const color = hex => new THREE.Color(hex).convertSRGBToLinear();
-  const bone = new THREE.MeshStandardMaterial({ color: color(0xf2e6cc), roughness: 0.6 });
-  const healthy = color(0x7cc7b3), sore = color(0xe8571f);
-  const lerp = (a, b, t) => a + (b - a) * t;
-
-  const profile = [[0, -.5], [.9, -.5], [1, -.4], [.84, 0], [1, .4], [.9, .5], [0, .5]].map(p => new THREE.Vector2(p[0], p[1]));
-  const bodyGeo = new THREE.LatheGeometry(profile, 28);
-  const archGeo = new THREE.TorusGeometry(.62, .17, 10, 24);
-  const wingGeo = new THREE.CylinderGeometry(.55, 1, 1, 12); wingGeo.translate(0, .5, 0);
-  const discGeo = new THREE.CylinderGeometry(1, 1, 1, 28);
-
-  const COUNT = 24, spine = new THREE.Group(), bones = [];
-  scene.add(spine);
-
-  for (let i = 0; i < COUNT; i++) {
-    const f = i / (COUNT - 1), r = lerp(.38, .18, f), h = lerp(.36, .19, f), gap = lerp(.11, .055, f);
-    const thoracic = i >= 5 && i < 17, g = new THREE.Group();
-
-    const body = new THREE.Mesh(bodyGeo, bone); body.scale.set(r, h, r * 1.25); g.add(body);
-    const arch = new THREE.Mesh(archGeo, bone); arch.rotation.x = Math.PI / 2; arch.position.x = -r * 1.15; arch.scale.setScalar(r); g.add(arch);
-
-    const tail = new THREE.Mesh(wingGeo, bone);
-    tail.position.x = -r * 1.65;
-    tail.rotation.z = Math.PI / 2 + (thoracic ? .75 : .2);
-    tail.scale.set(r * .28, thoracic ? .5 : r * 1.15, r * .2);
-    g.add(tail);
-
-    [-1, 1].forEach(side => {
-      const wing = new THREE.Mesh(wingGeo, bone);
-      wing.position.set(-r, 0, side * r * .5);
-      wing.rotation.x = side * Math.PI / 2;
-      wing.scale.set(r * .22, r * 1.25, r * .22);
-      g.add(wing);
+  /* Shape helpers */
+  let seed = 1;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const col = h => new THREE.Color(h).convertSRGBToLinear();
+  const GOLD = Math.PI * (3 - Math.sqrt(5)), TAU = Math.PI * 2;
+  const ball = (k, n) => { const y = 1 - 2 * (k + .5) / n, r = Math.sqrt(1 - y * y), a = k * GOLD; return [Math.cos(a) * r, y, Math.sin(a) * r]; };
+  function build(fn) {
+    seed = 4711;
+    const p = new Float32Array(N * 3), c = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const o = fn(i);
+      p[i * 3] = o[0]; p[i * 3 + 1] = o[1]; p[i * 3 + 2] = o[2];
+      c[i * 3] = o[3].r; c[i * 3 + 1] = o[3].g; c[i * 3 + 2] = o[3].b;
+    }
+    return { p, c, spin: false };
+  }
+  /* Splits the beads between the parts of a shape */
+  function parts(list) {
+    let start = 0;
+    const ranges = list.map(([share, fn], i) => {
+      const n = i === list.length - 1 ? N - start : Math.floor(N * share);
+      const r = { start, n, fn }; start += n; return r;
     });
-
-    const disc = new THREE.Mesh(discGeo, new THREE.MeshStandardMaterial({ color: healthy.clone(), roughness: .45 }));
-    disc.scale.set(r * .95, gap, r * 1.18);
-    spine.add(g, disc);
-    const strain = Math.max(Math.exp(-((i - 1) ** 2) / 8), Math.exp(-((i - 18) ** 2) / 8));
-    bones.push({ g, disc, h, gap, strain });
-  }
-  const sacrum = new THREE.Mesh(new THREE.CylinderGeometry(.38, .1, 1.05, 22), bone);
-  sacrum.scale.z = 1.35; spine.add(sacrum);
-
-  /* Forward tilt at L5, T12, C7 and C1 */
-  const AT = [0, 5, 17, 23], UP = [.3, -.25, .32, -.1], DOWN = [-.15, .22, .8, .45];
-  function tilt(i, s) {
-    const k = i < 5 ? 0 : i < 17 ? 1 : 2;
-    let t = (i - AT[k]) / (AT[k + 1] - AT[k]); t = t * t * (3 - 2 * t);
-    return lerp(lerp(UP[k], UP[k + 1], t), lerp(DOWN[k], DOWN[k + 1], t), s);
-  }
-  function pose(s) {
-    let x = 0, y = 0, sum = 0;
-    const base = tilt(0, s) + .25;
-    sacrum.rotation.z = -base;
-    sacrum.position.set(-Math.sin(base) * .53, -Math.cos(base) * .53, 0);
-    bones.forEach((b, i) => {
-      const a = tilt(i, s), ux = Math.sin(a), uy = Math.cos(a);
-      b.disc.position.set(x + ux * b.gap / 2, y + uy * b.gap / 2, 0); b.disc.rotation.z = -a;
-      x += ux * b.gap; y += uy * b.gap;
-      b.g.position.set(x + ux * b.h / 2, y + uy * b.h / 2, 0); b.g.rotation.z = -a;
-      x += ux * b.h; y += uy * b.h; sum += x;
-      b.disc.material.color.copy(healthy).lerp(sore, s * b.strain);
-    });
-    spine.position.set(-sum / COUNT * .7, 0, 0);
+    return build(i => { const r = ranges.find(x => i < x.start + x.n); return r.fn(i - r.start, r.n); });
   }
 
-  const pivot = new THREE.Group(); pivot.position.y = -3.75; scene.add(pivot); pivot.add(spine);
+  const SHAPES = {
+    heart(t) {
+      const red = t.beads.map(col);
+      return build(i => {
+        const [x, y, z] = ball(i, N);
+        let r = .2;
+        for (; r < 1.6; r += .015) {
+          const X = x * r, Y = y * r, Z = z * r, a = X * X + 2.25 * Z * Z + Y * Y - 1;
+          if (a * a * a - X * X * Y * Y * Y - .1125 * Z * Z * Y * Y * Y > 0) break;
+        }
+        r *= 1.72; return [x * r, y * r - .15, z * r, pick(red)];
+      });
+    },
+    dental(t) {
+      const white = t.beads.map(col), root = ["#fbe9c4", "#f5deb0"].map(col);
+      return parts([
+        [.6, (k, n) => {
+          const d = ball(k, n), e = 3.2;
+          const r = Math.pow(Math.pow(Math.abs(d[0] / 1.4), e) + Math.pow(Math.abs(d[1] / .95), e) + Math.pow(Math.abs(d[2] / 1.1), e), -1 / e);
+          const x = d[0] * r, z = d[2] * r; let y = d[1] * r;
+          if (y > .3) y += .34 * Math.min(1, Math.abs(x) / .85) * Math.min(1, Math.abs(z) / .6) - .14;
+          return [x, y + .85, z, pick(white)];
+        }],
+        [.4, (k) => {
+          const sx = k % 2 ? 1 : -1, sz = k % 4 < 2 ? 1 : -1, h = Math.pow(rnd(), 1.25), a = rnd() * TAU;
+          const r = .46 * Math.pow(1 - h, .65) + .05;
+          return [sx * (.74 + .16 * Math.sin(h * Math.PI)) + Math.cos(a) * r, .15 - h * 2.05, sz * .5 * (1 - h * .3) + Math.sin(a) * r, pick(root)];
+        }]
+      ]);
+    },
+    bones(t) {
+      const c = t.beads.map(col), cs = Math.cos(.6), sn = Math.sin(.6);
+      const lean = (x, y, z) => [x * cs + y * sn, y * cs - x * sn, z, pick(c)];
+      return parts([
+        [.4, (k, n) => { const y = -1.35 + 2.7 * (k + .5) / n, a = k * GOLD, r = .36 + .17 * Math.pow(y / 1.35, 2); return lean(Math.cos(a) * r, y, Math.sin(a) * r); }],
+        [.6, (k, n) => { const d = ball(Math.floor(k / 4), Math.ceil(n / 4)), r = .62; return lean((k % 2 ? .47 : -.47) + d[0] * r, (k % 4 < 2 ? 1.6 : -1.6) + d[1] * r, d[2] * r); }]
+      ]);
+    },
+    eyes(t) {
+      const white = t.beads.map(col), iris = ["#2463d6", "#3b82f0", "#1b4bb0", "#5aa2ff"].map(col), dark = col("#0b1030");
+      return build(i => {
+        const d = ball(i, N), r = d[2] > .82 ? 1.9 : 1.83;
+        return [d[0] * r, d[1] * r, d[2] * r, d[2] > .95 ? dark : d[2] > .82 ? pick(iris) : pick(white)];
+      });
+    },
+    dna(t) {
+      const a = col(t.accent), b = col(t.ink), w = col("#ffffff");
+      const strand = (shift, c) => (k, n) => {
+        const y = -2.15 + 4.3 * (k + .5) / n, g = y * 1.75 + shift, m = k * GOLD, r = .2;
+        return [Math.cos(g) * (1.05 + Math.cos(m) * r), y + Math.sin(m) * r, Math.sin(g) * (1.05 + Math.cos(m) * r), c];
+      };
+      const s = parts([[.36, strand(0, a)], [.36, strand(Math.PI, b)], [.28, (k, n) => {
+        const rung = k % 13, y = -2 + rung * 4 / 12, g = y * 1.75, l = -.9 + 1.8 * Math.floor(k / 13) / Math.max(1, Math.floor(n / 13)), j = rnd() * TAU;
+        return [Math.cos(g) * l, y + Math.sin(j) * .07, Math.sin(g) * l + Math.cos(j) * .07, w];
+      }]]);
+      s.spin = true; return s;
+    },
+    clock(t) {
+      const a = col(t.accent), b = col(t.ink), w = ["#ffffff", "#f7f7fb"].map(col), n0 = clinicNow();
+      const hand = (angle, len, th) => (k, n) => {
+        const l = -.15 + (len + .15) * (k + .5) / n, m = rnd() * TAU;
+        return [Math.sin(angle) * l + Math.cos(m) * th, Math.cos(angle) * l + Math.sin(m) * th, .16 + rnd() * .08, b];
+      };
+      return parts([
+        [.36, (k, n) => { const g = k / n * TAU, m = k * GOLD, r = 1.82 + Math.cos(m) * .2; return [Math.sin(g) * r, Math.cos(g) * r, Math.sin(m) * .24, a]; }],
+        [.36, (k, n) => { const r = 1.62 * Math.sqrt((k + .5) / n), g = k * GOLD; return [Math.cos(g) * r, Math.sin(g) * r, -.1, pick(w)]; }],
+        [.07, k => { const g = (k % 12) / 12 * TAU, r = 1.3 + rnd() * .16; return [Math.sin(g) * r, Math.cos(g) * r, .06, a]; }],
+        [.09, hand((n0.time % 12) / 12 * TAU, .82, .07)],
+        [.12, hand(n0.minute / 60 * TAU, 1.28, .05)]
+      ]);
+    },
+    chat(t) {
+      const a = [t.accent, t.accent, t.ink].map(col), w = col("#ffffff");
+      a[2].lerp(a[0], .75);
+      return parts([
+        [.8, (k, n) => {
+          const h = Math.floor(k / 2), g = h * GOLD, r = Math.sqrt((h + .5) / (n / 2)), c = Math.cos(g), s = Math.sin(g);
+          const e = Math.pow(Math.pow(Math.abs(c) / 2, 4) + Math.pow(Math.abs(s) / 1.35, 4), -.25) * r;
+          return [c * e, s * e + .35, (k % 2 ? 1 : -1) * .48 * Math.sqrt(1 - Math.pow(r, 6)), pick(a)];
+        }],
+        [.08, () => { const h = Math.sqrt(rnd()), m = rnd() * TAU, r = .42 * h; return [-1.35 + .35 * h + Math.cos(m) * r, -1.85 + h * 1.05, Math.sin(m) * r * .7, pick(a)]; }],
+        [.12, (k, n) => { const d = ball(Math.floor(k / 3), Math.ceil(n / 3)); return [(k % 3 - 1) * .82 + d[0] * .24, .35 + d[1] * .24, .55 + d[2] * .24, w]; }]
+      ]);
+    }
+  };
+
+  let set4 = [];
+  function rebuild(pop) {
+    const t = TYPES[type];
+    set4 = [SHAPES[type](t), SHAPES.dna(t), SHAPES.clock(t), SHAPES.chat(t)];
+    if (pop) burst(5);
+  }
+
+  /* Physics: each bead is pulled to its place by its own spring */
+  const pos = new Float32Array(N * 3), vel = new Float32Array(N * 3), wild = new Float32Array(N * 3);
+  const late = new Float32Array(N), pull = new Float32Array(N), size = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    late[i] = Math.random(); pull[i] = 45 + Math.random() * 55; size[i] = SIZE * (.8 + Math.random() * .4);
+    for (let k = 0; k < 3; k++) { wild[i * 3 + k] = Math.random() * 2 - 1; pos[i * 3 + k] = (Math.random() * 2 - 1) * 9; }
+    mesh.instanceMatrix.array[i * 16 + 15] = 1;
+  }
+  function burst(power) {
+    if (calm) return;
+    for (let i = 0; i < N * 3; i++) vel[i] += (wild[i] + pos[i] * .35) * power * (.5 + Math.random());
+  }
+  rebuild(false);
+  mesh.instanceColor.array.set(set4[0].c);
+  setInterval(() => { set4[2] = SHAPES.clock(TYPES[type]); }, 20000);
 
   function resize() {
     const w = box.clientWidth, h = box.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const half = Math.tan(Math.PI / 12);
-    camera.position.z = Math.max(5.2 / half, 2.9 / (half * camera.aspect));
+    const half = Math.tan(Math.PI / 180 * 16);
+    camera.position.z = Math.max(2.6 / half, 2.55 / (half * camera.aspect)) + .6;
     camera.updateProjectionMatrix();
   }
   resize();
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(box); else addEventListener("resize", resize);
 
-  let slouch = calm ? 0 : 1, target = slouch, intro = !calm, yaw = .5, dragX = null, visible = true, lastText = "";
-  if (intro) setTimeout(() => { if (intro) target = 0; }, 600);
+  /* Touch and mouse */
+  const point = new THREE.Vector2(), caster = new THREE.Raycaster(), inverse = new THREE.Matrix4();
+  let touching = false, down = false, lastX = 0, moved = 0, turn = 0;
+  const track = e => { const r = canvas.getBoundingClientRect(); point.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); };
+  canvas.addEventListener("pointerdown", e => { track(e); touching = down = true; lastX = e.clientX; moved = 0; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => {
+    track(e); touching = true;
+    if (down) { const dx = e.clientX - lastX; turn += dx * .012; moved += Math.abs(dx); lastX = e.clientX; }
+  });
+  canvas.addEventListener("pointerup", e => { if (down && moved < 8) burst(9); down = false; if (e.pointerType !== "mouse") touching = false; });
+  canvas.addEventListener("pointercancel", () => down = touching = false);
+  canvas.addEventListener("pointerleave", () => { if (!down) touching = false; });
 
-  function describe() {
-    const v = Number(slider.value);
-    const t = v > 70 ? "Upright: the load is shared more evenly."
-      : v > 30 ? "Halfway: the discs in orange start to take more load."
-      : "Slouched: the lower back and neck take more load.";
-    if (t !== lastText) { $("postureText").textContent = t; lastText = t; }
-  }
-  describe();
-  slider.addEventListener("input", () => { intro = false; target = 1 - slider.value / 100; describe(); });
-
-  canvas.addEventListener("pointerdown", e => { dragX = e.clientX; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener("pointermove", e => { if (dragX !== null) { yaw += (e.clientX - dragX) * .01; dragX = e.clientX; } });
-  ["pointerup", "pointercancel"].forEach(n => canvas.addEventListener(n, () => dragX = null));
-  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(canvas);
+  const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const bump = (t, at, w) => Math.exp(-Math.pow((t - at) / w, 2));
+  let last = performance.now(), frames = 0, slow = 0;
 
   function frame(ms) {
     requestAnimationFrame(frame);
-    if (!visible) return;
-    slouch = calm ? target : slouch + (target - slouch) * (intro ? .035 : .12);
-    if (intro) {
-      slider.value = Math.round((1 - slouch) * 100);
-      if (target === 0 && slouch < .005) { intro = false; slider.value = 100; describe(); }
+    const real = (ms - last) / 1000, dt = Math.min(Math.max(real, .001), 1 / 30), time = ms / 1000; last = ms;
+    if (frames < 120 && ++frames > 30 && real > .03) slow++;
+    if (frames === 120) { frames++; if (slow > 45) { renderer.setPixelRatio(1); resize(); } }
+
+    const a = Math.min(2, Math.floor(progress)), f = progress - a, A = set4[a], B = set4[a + 1];
+    const cs = Math.cos(calm ? 0 : time * .7), sn = Math.sin(calm ? 0 : time * .7);
+    const beatTime = time % 1.15;
+    const beat = calm || type !== "heart" || a !== 0 ? 0 : (1 - f) * (.075 * bump(beatTime, .15, .07) + .045 * bump(beatTime, .42, .08));
+
+    if (!down) turn *= Math.pow(.2, dt);
+    const ry = turn + (touching && !down ? point.x * .5 : 0) + (calm ? 0 : Math.sin(time * .6) * .28);
+    const rx = touching && !down ? -point.y * .3 : 0;
+    group.rotation.y += (ry - group.rotation.y) * .12;
+    group.rotation.x += (rx - group.rotation.x) * .12;
+    group.position.y = calm ? 0 : Math.sin(time * 1.1) * .06;
+    group.updateMatrixWorld(true);
+
+    const push = touching && !calm;
+    let o, d;
+    if (push) {
+      camera.updateMatrixWorld(); caster.setFromCamera(point, camera);
+      inverse.copy(group.matrixWorld).invert();
+      o = caster.ray.origin.applyMatrix4(inverse); d = caster.ray.direction.transformDirection(inverse);
     }
-    pose(slouch);
-    pivot.rotation.y = yaw + (calm || dragX !== null ? 0 : Math.sin(ms * .0005) * .15);
+
+    const M = mesh.instanceMatrix.array, C = mesh.instanceColor.array;
+    for (let i = 0; i < N; i++) {
+      const x = i * 3, y = x + 1, z = x + 2, m = i * 16;
+      let t = clamp(f * 1.5 - late[i] * .5); t = t * t * (3 - 2 * t);
+      let ax = A.p[x], az = A.p[z], bx = B.p[x], bz = B.p[z];
+      if (A.spin) { const k = ax; ax = k * cs + az * sn; az = az * cs - k * sn; }
+      if (B.spin) { const k = bx; bx = k * cs + bz * sn; bz = bz * cs - k * sn; }
+      const loose = calm ? 0 : Math.sin(t * Math.PI) * 1.3, grow = 1 + beat;
+      const tx = (ax + (bx - ax) * t) * grow + wild[x] * loose;
+      const ty = (A.p[y] + (B.p[y] - A.p[y]) * t) * grow + wild[y] * loose;
+      const tz = (az + (bz - az) * t) * grow + wild[z] * loose;
+
+      if (calm) { pos[x] = tx; pos[y] = ty; pos[z] = tz; }
+      else {
+        let fx = (tx - pos[x]) * pull[i], fy = (ty - pos[y]) * pull[i], fz = (tz - pos[z]) * pull[i];
+        if (push) {
+          const wx = pos[x] - o.x, wy = pos[y] - o.y, wz = pos[z] - o.z, along = wx * d.x + wy * d.y + wz * d.z;
+          const qx = wx - along * d.x, qy = wy - along * d.y, qz = wz - along * d.z, dist = Math.sqrt(qx * qx + qy * qy + qz * qz) + .001;
+          if (dist < .6) { const s = (1 - dist / .6) * 75 / dist; fx += qx * s; fy += qy * s; fz += qz * s; }
+        }
+        vel[x] += (fx - vel[x] * 10) * dt; vel[y] += (fy - vel[y] * 10) * dt; vel[z] += (fz - vel[z] * 10) * dt;
+        pos[x] += vel[x] * dt; pos[y] += vel[y] * dt; pos[z] += vel[z] * dt;
+      }
+      M[m] = M[m + 5] = M[m + 10] = size[i];
+      M[m + 12] = pos[x]; M[m + 13] = pos[y]; M[m + 14] = pos[z];
+      for (let k = x; k < x + 3; k++) C[k] += (A.c[k] + (B.c[k] - A.c[k]) * t - C[k]) * .14;
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.instanceColor.needsUpdate = true;
     renderer.render(scene, camera);
   }
   requestAnimationFrame(frame);
+  return { rebuild, burst };
 }
+
+setType(type);
+onSwipe();
 try {
   if (!window.THREE) throw new Error("3D library did not load");
-  startSpine();
+  spine3D = start3D();
 } catch (err) {
   document.documentElement.classList.add("no-3d");
 }
